@@ -465,6 +465,7 @@ private:
     bool m_has_any_transform_updates{false};
     bool m_needs_first_reset{true};
     bool m_last_online_match_state{false};
+    bool m_online_match_detected{false};
     bool m_attempted_hook_battle_rule{false};
     bool m_console_startup_checked{false};
     int m_console_startup_delay_frames{2};

@@ -1188,7 +1188,9 @@ void ScriptRunner::on_frame() {
         m_last_battle_type = std::nullopt;
     }
 
-    m_last_online_match_state = sdk::sf6::is_online_match();
+    m_online_match_detected = sdk::sf6::is_online_match();
+    // Temporarily disabled while debugging SF6 script issues.
+    m_last_online_match_state = false;
 
     if (m_needs_first_reset) {
         spdlog::info("[ScriptRunner] Initializing Lua state for the first time...");
@@ -1227,9 +1229,8 @@ void ScriptRunner::on_draw_ui() {
     ImGui::SetNextItemOpen(false, ImGuiCond_::ImGuiCond_Once);
 
     if (ImGui::CollapsingHeader(get_name().data())) {
-        if (m_last_online_match_state) {
-            ImGui::TextWrapped("Online match detected. Scripts will not be loaded. Existing scripts have been unloaded.");
-            return;
+        if (m_online_match_detected) {
+            ImGui::TextWrapped("Online match detected. Script stopping is temporarily disabled for SF6 debugging.");
         }
 
         if (ImGui::Button("Run script")) {
